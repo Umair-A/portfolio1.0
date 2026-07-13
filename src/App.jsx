@@ -618,9 +618,9 @@ export default function App() {
             ].map(([h, items]) => (
               <div key={h} className="grid items-baseline gap-2 py-5 md:grid-cols-[190px_1fr] md:gap-7" style={{ borderBottom: `1px solid ${C.hairline}` }}>
                 <h4><Mono size={11}>{h}</Mono></h4>
-                <p style={{ fontSize: 16, fontWeight: 500, lineHeight: 1.7 }}>
+                <p className="flex flex-wrap items-baseline" style={{ fontSize: 16, fontWeight: 500, lineHeight: 1.7 }}>
                   {items.map((s, i) => (
-                    <span key={s}>
+                    <span key={s} className="whitespace-nowrap">
                       {s}
                       {i < items.length - 1 && <i style={{ fontStyle: "normal", color: C.hairline, padding: "0 10px" }}>/</i>}
                     </span>
