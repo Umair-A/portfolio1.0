@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import lasTapasShot from "./assets/lastapas.webp";
+import arcadianShot from "./assets/arcadian.webp";
+import engineericShot from "./assets/engineeric.webp";
 
 // ————————————————————————————————————————————
 // Mint Air palette
@@ -216,26 +219,94 @@ const SearchPreview = () => (
   </BrowserFrame>
 );
 
-const DuoPreview = () => (
-  <div className="flex w-full flex-col gap-4" style={{ maxWidth: 430 }}>
-    {[
-      { url: "las-tapas.vercel.app", name: "Las Tapas", grad: "linear-gradient(120deg,#1E2A26,#3C5247)", score: ["98 PERF", "100 SEO"] },
-      { url: "arcadian-cafe.vercel.app", name: "Arcadian", grad: "linear-gradient(120deg,#2B2320,#6B4A35)", score: ["96 PERF", "100 A11Y"] },
-    ].map((s) => (
-      <BrowserFrame key={s.name} url={s.url}>
-        <div className="flex items-end rounded-md p-2.5" style={{ height: 64, background: s.grad }}>
-          <span className="uppercase" style={{ color: "#fff", fontWeight: 700, fontSize: 13, letterSpacing: ".02em", fontStretch: "118%" }}>{s.name}</span>
-        </div>
-        <div className="mt-2.5 flex gap-1.5">
-          {[0, 1, 2].map((i) => <div key={i} className="h-8 flex-1 rounded-md" style={{ background: C.bg }} />)}
-        </div>
-        <div className="mt-2.5 flex items-center gap-1.5" style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 8.5, color: C.faint }}>
-          LIGHTHOUSE {s.score.map((x) => <b key={x} style={{ color: C.accent, fontWeight: 500 }}>{x}</b>)}
-        </div>
-      </BrowserFrame>
-    ))}
-  </div>
+// ————————————————————————————————————————————
+// Live sites
+// ————————————————————————————————————————————
+const LIVE_SITES = [
+  {
+    name: "Las Tapas",
+    host: "las-tapas.vercel.app",
+    url: "https://las-tapas.vercel.app",
+    img: lasTapasShot,
+    meta: ["LIGHTHOUSE", "98 PERF", "100 SEO"],
+    desc: "Commercial site for a Spanish tapas restaurant — mobile-first, edge-deployed, fast enough that the menu loads before the appetite fades.",
+    stack: ["React.js", "Tailwind CSS", "Vercel"],
+  },
+  {
+    name: "Arcadian Café",
+    host: "arcadian-cafe.vercel.app",
+    url: "https://arcadian-cafe.vercel.app",
+    img: arcadianShot,
+    meta: ["LIGHTHOUSE", "96 PERF", "100 A11Y"],
+    desc: "Brand site for a café — warm, editorial layout with full menu, gallery, and location details, scoring 95+ on Google Lighthouse.",
+    stack: ["React.js", "Tailwind CSS", "Vercel"],
+  },
+  {
+    name: "Engineeric",
+    host: "engineeric.com.pk",
+    url: "https://engineeric.com.pk",
+    img: engineericShot,
+    meta: ["CATALOG", "QUOTES", "WHATSAPP"],
+    desc: "Corporate site for an industrial engineering supplier in Lahore — product catalog across six equipment lines, quote requests, and WhatsApp support.",
+    stack: ["Next.js", "React", "Tailwind CSS"],
+  },
+];
+
+const SitePreview = ({ site }) => (
+  <BrowserFrame url={site.host}>
+    <div className="overflow-hidden rounded-md" style={{ border: `1px solid ${C.hairline}`, aspectRatio: "16 / 9" }}>
+      <img
+        src={site.img}
+        alt={`Screenshot of ${site.name} — ${site.host}`}
+        loading="lazy"
+        className="h-full w-full object-cover object-top"
+      />
+    </div>
+    <div className="mt-2.5 flex items-center gap-1.5" style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 8.5, color: C.faint }}>
+      {site.meta.map((x, i) => (
+        <b key={x} style={{ color: i === 0 ? C.faint : C.accent, fontWeight: 500 }}>{x}</b>
+      ))}
+    </div>
+  </BrowserFrame>
 );
+
+function LiveCard({ site, delay = 0 }) {
+  return (
+    <Reveal delay={delay} className="h-full">
+      <article
+        className="case-card flex h-full flex-col overflow-hidden rounded-2xl"
+        style={{ background: C.surface, border: `1px solid ${C.hairline}` }}
+      >
+        <div
+          className="flex items-center justify-center p-6"
+          style={{ background: `linear-gradient(135deg, ${C.accentSoft}, #EDF4EF 65%)` }}
+        >
+          <SitePreview site={site} />
+        </div>
+        <div className="flex flex-1 flex-col p-7" style={{ borderTop: `1px solid ${C.hairline}` }}>
+          <div className="flex items-baseline justify-between gap-3">
+            <Mono color={C.accent}><span className="pulse">●</span> Live</Mono>
+            <Mono size={10.5}>{site.host}</Mono>
+          </div>
+          <h3 className="mb-2 mt-3 text-xl" style={{ fontWeight: 700, letterSpacing: "-.01em", fontStretch: "112%", color: C.ink }}>
+            {site.name}
+          </h3>
+          <p className="mb-5" style={{ color: C.muted, fontSize: 14.5, lineHeight: 1.6 }}>{site.desc}</p>
+          <div className="mb-6 flex flex-wrap gap-2">{site.stack.map((s) => <Chip key={s}>{s}</Chip>)}</div>
+          <a
+            href={site.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="case-link mt-auto inline-flex w-fit items-center gap-2 text-sm"
+            style={{ fontWeight: 600, color: C.ink, textDecoration: "none" }}
+          >
+            Visit site <span className="arrow" style={{ color: C.accent, transition: "transform .18s" }}>→</span>
+          </a>
+        </div>
+      </article>
+    </Reveal>
+  );
+}
 
 // ————————————————————————————————————————————
 // Case study block
@@ -388,8 +459,26 @@ export default function App() {
         </div>
       </header>
 
-      {/* ——— Work ——— */}
+      {/* ——— Live sites ——— */}
       <section id="work" className="mx-auto max-w-6xl px-5 py-20 md:px-8">
+        <Reveal>
+          <div className="mb-12 flex items-baseline justify-between">
+            <h2 className="display-tight uppercase" style={{ fontWeight: 700, fontSize: "clamp(26px,3.6vw,38px)", letterSpacing: "-.015em" }}>
+              Live Sites
+            </h2>
+            <Mono><span style={{ color: C.accent }}>// </span>Online right now</Mono>
+          </div>
+        </Reveal>
+
+        <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+          {LIVE_SITES.map((site, i) => (
+            <LiveCard key={site.host} site={site} delay={i * 90} />
+          ))}
+        </div>
+      </section>
+
+      {/* ——— Case studies ——— */}
+      <section id="case-studies" className="mx-auto max-w-6xl px-5 pb-20 md:px-8">
         <Reveal>
           <div className="mb-12 flex items-baseline justify-between">
             <h2 className="display-tight uppercase" style={{ fontWeight: 700, fontSize: "clamp(26px,3.6vw,38px)", letterSpacing: "-.015em" }}>
@@ -442,17 +531,6 @@ export default function App() {
           linkLabel="View source on GitHub"
         >
           <SearchPreview />
-        </Case>
-
-        <Case
-          tag="Client work · Live"
-          title="Las Tapas & Arcadian Café"
-          body="Commercial sites for two restaurant brands — mobile-first, deployed on Vercel's edge network, and scoring 95+ on Google Lighthouse. Fast enough that the menu loads before the appetite fades."
-          stack={["React.js", "Tailwind CSS", "Vercel"]}
-          link="https://las-tapas.vercel.app"
-          linkLabel="Visit live sites"
-        >
-          <DuoPreview />
         </Case>
       </section>
 
