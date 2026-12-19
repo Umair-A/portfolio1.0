@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy policy for the Loop browser extension</title>
+    <meta
+      name="description"
+      content="Privacy policy for the Loop browser extension. Loop stores your data in your own browser. It has no analytics, advertising, or tracking."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ground: #0b1310;
+        --panel: #111c16;
+        --bone: #eae4d6;
+        --muted: #808f84;
+        --up: #37d492;
+        --hairline: rgba(234, 228, 212, 0.14);
+        --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+        --sans: "Archivo", "Helvetica Neue", sans-serif;
+        --serif: Georgia, "Times New Roman", serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--ground);
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--ground);
+        color: var(--bone);
+        font-family: var(--sans);
+        line-height: 1.7;
+      }
+
+      ::selection {
+        background: var(--up);
+        color: #06130c;
+      }
+
+      a {
+        color: var(--up);
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--up);
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 24px;
+        border-bottom: 1px solid var(--hairline);
+        background: rgba(11, 19, 16, 0.92);
+      }
+
+      .bar a {
+        color: var(--bone);
+        text-decoration: none;
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .bar a:hover {
+        color: var(--up);
+      }
+
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 56px 24px 80px;
+      }
+
+      .kicker {
+        margin: 0 0 16px;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .kicker span {
+        color: var(--up);
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(28px, 5vw, 42px);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+      }
+
+      .updated {
+        margin: 0 0 28px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+      }
+
+      .lede {
+        margin: 0 0 40px;
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: clamp(18px, 2.4vw, 22px);
+        line-height: 1.5;
+      }
+
+      h2 {
+        margin: 40px 0 12px;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      p,
+      li {
+        color: #d5d0c3;
+        font-size: 16px;
+      }
+
+      ul {
+        padding-left: 1.2em;
+      }
+
+      .summary {
+        background: var(--panel);
+        border: 1px solid var(--hairline);
+        padding: 8px 20px 8px;
+      }
+
+      .summary ul {
+        margin: 12px 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0 8px;
+        font-size: 14.5px;
+      }
+
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 12px 10px;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      th {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      td {
+        color: #d5d0c3;
+      }
+
+      .note {
+        margin-top: 48px;
+        padding-top: 20px;
+        border-top: 1px solid var(--hairline);
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      @media (max-width: 640px) {
+        table,
+        thead,
+        tbody,
+        th,
+        td,
+        tr {
+          display: block;
+        }
+
+        thead {
+          display: none;
+        }
+
+        tr {
+          padding: 14px 0;
+          border-bottom: 1px solid var(--hairline);
+        }
+
+        td {
+          padding: 4px 0;
+          border: 0;
+        }
+
+        td::before {
+          content: attr(data-label);
+          display: block;
+          font-family: var(--mono);
+          font-size: 11px;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: var(--muted);
+          margin-bottom: 2px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bar">
+      <a href="/">UA.</a>
+      <a href="mailto:umairahmad.0262@gmail.com">Contact</a>
+    </header>
+
+    <main>
+      <p class="kicker"><span>// </span>Loop browser extension</p>
+      <h1>Privacy policy for the Loop browser extension</h1>
+      <p class="updated">Last updated: 19 December 2026</p>
+      <p class="lede">
+        Loop is a browser extension that helps online sellers research products on
+        AliExpress. This policy explains what the extension reads, where it keeps
+        it, and when anything leaves your browser.
+      </p>
+
+      <h2>Summary</h2>
+      <div class="summary">
+        <ul>
+          <li>Loop stores your data in your own browser, on your own computer.</li>
+          <li>Loop has no analytics, no advertising and no tracking.</li>
+          <li>Loop does not sell or share your data with anyone.</li>
+          <li>
+            Nothing is sent anywhere unless you connect a Loop account yourself and
+            choose to send products to it.
+          </li>
+        </ul>
+      </div>
+
+      <h2>What the extension reads</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Where</th>
+            <th>What</th>
+            <th>When</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Where">AliExpress pages</td>
+            <td data-label="What">
+              Product information shown on the page: title, price, pictures,
+              variations, specifications, description, rating, shipping cost,
+              delivery time and stock.
+            </td>
+            <td data-label="When">
+              When you click Save, Grab, Collect IDs, Fetch details, Compare
+              suppliers or Find early bird deals.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Where">eBay UK search results pages</td>
+            <td data-label="What">The number of results and the prices shown.</td>
+            <td data-label="When">
+              Only when you start an eBay check from the Loop dashboard.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Loop does not read your AliExpress or eBay account details, orders,
+        messages, addresses, payment details or passwords. It does not read any
+        other website and does not record your browsing history.
+      </p>
+
+      <h2>What is stored, and where</h2>
+      <p>
+        The following is stored in your browser using Chrome's extension storage,
+        on your computer:
+      </p>
+      <ul>
+        <li>the products you saved and the details read for them;</li>
+        <li>your product ID list and supplier comparison results;</li>
+        <li>your settings, such as fee percentages and listing defaults;</li>
+        <li>if you connect a Loop account, its address and access token.</li>
+      </ul>
+      <p>
+        This data stays there until you delete it in the extension or remove the
+        extension. Removing the extension deletes all of it.
+      </p>
+
+      <h2>When data leaves your browser</h2>
+      <p>
+        By default, never. The extension makes no network requests of its own.
+      </p>
+      <p>
+        If you choose to connect a Loop account by entering its address and an
+        access token, then:
+      </p>
+      <ul>
+        <li>
+          when you click Send to Loop, the products you selected are sent to the
+          address you entered;
+        </li>
+        <li>
+          the extension periodically asks that address for research tasks you
+          queued there, and sends back the results;
+        </li>
+        <li>
+          your access token is sent with each of those requests so the account can
+          recognise you.
+        </li>
+      </ul>
+      <p>
+        These requests go only to the address you entered. You can disconnect at
+        any time by clearing the address and token in the extension.
+      </p>
+
+      <h2>Files you download</h2>
+      <p>
+        Excel and CSV files are created in your browser and saved to your
+        computer. They are not uploaded anywhere by the extension.
+      </p>
+
+      <h2>Sharing and selling</h2>
+      <p>
+        We do not sell your data. We do not transfer it to third parties. We do
+        not use it for advertising, for creditworthiness or lending decisions, or
+        for any purpose unrelated to the extension's function.
+      </p>
+
+      <h2>Children</h2>
+      <p>The extension is a business tool and is not directed at children.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>
+        If the extension changes in a way that affects this policy, this page will
+        be updated and the date at the top will change.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about this policy:
+        <a href="mailto:umairahmad.0262@gmail.com">umairahmad.0262@gmail.com</a>
+      </p>
+
+      <p class="note">
+        Loop is an independent tool and is not affiliated with AliExpress, Alibaba
+        Group or eBay Inc.
+      </p>
+    </main>
+  </body>
+</html>
